@@ -6,13 +6,13 @@ This directory contains comprehensive documentation for Project Kit (PKIT).
 
 ## Documentation Structure
 
-- **[Getting Started](getting-started.md)** - Installation, initialization, and first steps
-- **[Configuration Guide](configuration.md)** - Complete configuration management reference
-- **[Job System](jobs.md)** - Job creation, execution, and management
-- **[CLI Reference](cli.md)** - Command-line interface documentation
-- **[API Reference](api.md)** - Complete class and method documentation
-- **[Examples](examples.md)** - Detailed usage examples and patterns
-- **[Advanced Topics](advanced.md)** - Complex configurations and use cases
+- **[Getting Started](getting-started)** - Installation, initialization, and first steps
+- **[Configuration Guide](configuration)** - Complete configuration management reference
+- **[Job System](jobs)** - Job creation, execution, and management
+- **[CLI Reference](cli)** - Command-line interface documentation
+- **[API Reference](api)** - Complete class and method documentation
+- **[Examples](examples)** - Detailed usage examples and patterns
+- **[Advanced Topics](advanced)** - Complex configurations and use cases
 
 ## Quick Reference
 
