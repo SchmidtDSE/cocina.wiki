@@ -11,7 +11,7 @@ Complete reference for all Project Kit classes and functions.
 Unified configuration management using YAML files, constants, and environment variables.
 
 ```python
-from project_kit import ConfigHandler
+from project_kit.config_handler import ConfigHandler
 ```
 
 #### Constructor
@@ -145,7 +145,7 @@ all_values = list(ch.values())
 Job-specific configuration loading with structured argument access.
 
 ```python
-from project_kit import ConfigArgs
+from project_kit.config_handler import ConfigArgs
 ```
 
 #### Constructor
@@ -198,7 +198,7 @@ result = my_function(*ca.method_name.args, **ca.method_name.kwargs)
 Professional output and logging with timestamps, headers, and optional file output.
 
 ```python
-from project_kit import Printer
+from project_kit.printer import Printer
 ```
 
 #### Constructor
@@ -302,7 +302,7 @@ printer.set_header("New Process")
 Simple timing functionality with lap support and multiple output formats.
 
 ```python
-from project_kit import Timer
+from project_kit.utils import Timer
 ```
 
 #### Constructor
@@ -339,22 +339,27 @@ duration = timer.stop()
 print(f"Elapsed: {duration:.2f}s")
 ```
 
-##### `lap(label=None)`
+##### `start_lap()`
 
-Record a lap time with optional label.
+Start a lap timer for performance measurement.
 
-**Parameters:**
-- `label` (str, optional): Label for this lap
+**Returns:** None
 
-**Returns:** `float` - Lap duration in seconds
+##### `stop_lap()`
+
+Stop the current lap timer and return duration.
+
+**Returns:** `timedelta` or None - Lap duration as timedelta object, or None if no lap was started
 
 **Usage:**
 ```python
 timer.start()
 # ... do work ...
-lap1 = timer.lap("Phase 1")
-# ... do more work ...
-lap2 = timer.lap("Phase 2")
+timer.start_lap()
+# ... do specific work ...
+lap_duration = timer.stop_lap()
+if lap_duration:
+    print(f"Lap took: {lap_duration.total_seconds():.2f} seconds")
 total = timer.stop()
 ```
 
@@ -387,9 +392,49 @@ timer.start()
 # ... do work ...
 timer.stop()
 
-print(timer.delta())           # 125.5 (seconds)
-print(timer.delta("minutes"))  # 2.09 (minutes)
-print(timer.delta("human"))    # "2m 5.5s"
+print(timer.delta())    # "0:02:05.500000" (duration string)
+```
+
+#### Complete Timer Example
+
+```python
+from project_kit.utils import Timer
+
+timer = Timer()
+
+# Start timing
+timer.start()
+print(f"Started at: {timer.timestamp()}")
+
+# Check current state
+print(f"Current elapsed: {timer.state()}")
+
+# Get current time
+print(f"Current time: {timer.now()}")
+
+# Stop and get duration
+stop_time = timer.stop()
+print(f"Stopped at: {stop_time}")
+print(f"Total duration: {timer.delta()}")
+
+# With lap timing
+timer2 = Timer()
+timer2.start()
+
+timer2.start_lap()
+# ... do work phase 1 ...
+lap1_duration = timer2.stop_lap()
+if lap1_duration:
+    print(f"Phase 1: {lap1_duration.total_seconds():.2f}s")
+
+timer2.start_lap()
+# ... do work phase 2 ...
+lap2_duration = timer2.stop_lap()
+if lap2_duration:
+    print(f"Phase 2: {lap2_duration.total_seconds():.2f}s")
+
+timer2.stop()
+print(f"Total: {timer2.delta()}")
 ```
 
 ## Utility Functions
@@ -533,7 +578,9 @@ Project Kit provides comprehensive type hints for better IDE support:
 
 ```python
 from typing import Dict, List, Any, Optional, Union
-from project_kit import ConfigHandler, ConfigArgs, Printer, Timer
+from project_kit.config_handler import ConfigHandler, ConfigArgs
+from project_kit.printer import Printer
+from project_kit.utils import Timer
 
 def my_function(
     config_handler: ConfigHandler,

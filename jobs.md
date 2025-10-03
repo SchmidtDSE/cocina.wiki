@@ -25,7 +25,7 @@ Processes data from source to destination with configurable parameters.
 License: CC-BY-4.0
 """
 
-from project_kit import ConfigHandler
+from project_kit.config_handler import ConfigHandler
 
 def extract_data(source_table, limit=None, where_clause=None):
     """Extract data from source table."""
@@ -172,7 +172,7 @@ pixi run pkit job data_processing --verbose
 ### Programmatic Execution
 
 ```python
-from project_kit import ConfigArgs
+from project_kit.config_handler import ConfigArgs
 from project_kit.cli import run_job
 
 # Load configuration and run job
@@ -180,7 +180,7 @@ config_args = ConfigArgs("data_processing")
 result = run_job("jobs.data_processing", config_args)
 
 # Run with custom printer
-from project_kit import Printer
+from project_kit.printer import Printer
 printer = Printer(header="DataPipeline")
 result = run_job("jobs.data_processing", config_args, printer)
 ```
@@ -274,7 +274,7 @@ def run(config_args, printer=None):
 ### Job with Timing and Profiling
 
 ```python
-from project_kit import Timer
+from project_kit.utils import Timer
 import functools
 
 def timed_step(step_name):
@@ -586,7 +586,7 @@ import logging
 logging.basicConfig(level=logging.DEBUG)
 
 # Test job configuration
-from project_kit import ConfigArgs
+from project_kit.config_handler import ConfigArgs
 ca = ConfigArgs("my_job")
 print("Job configuration loaded:")
 for attr in dir(ca):

@@ -72,7 +72,7 @@ print_stats:
 Create `jobs/hello_world.py`:
 
 ```python
-from project_kit import ConfigHandler
+from project_kit.config_handler import ConfigHandler
 
 def greet_user(name, greeting="Hi", enthusiastic=False):
     punctuation = "!" if enthusiastic else "."
@@ -169,7 +169,7 @@ API_VERSION = "v1"
 Access in your code:
 
 ```python
-from project_kit import ConfigHandler
+from project_kit.config_handler import ConfigHandler
 
 ch = ConfigHandler()
 print(ch.MAX_RETRY_ATTEMPTS)  # From constants.py
@@ -179,7 +179,7 @@ print(ch.DATABASE_URL)        # From config.yaml
 ### Professional Output
 
 ```python
-from project_kit import Printer
+from project_kit.printer import Printer
 
 def run(config_args, printer=None):
     if printer is None:
@@ -195,7 +195,7 @@ def run(config_args, printer=None):
 ### Direct Usage in Notebooks
 
 ```python
-from project_kit import ConfigArgs
+from project_kit.config_handler import ConfigArgs
 
 # Load job configuration directly
 ca = ConfigArgs('data_processing')

@@ -54,7 +54,7 @@ database:
 
 ```python
 # Usage
-from project_kit import ConfigHandler
+from project_kit.config_handler import ConfigHandler
 
 ch = ConfigHandler(env="prod")
 print(ch.database.host)  # "prod-db.company.com"
@@ -304,7 +304,8 @@ Example of using Project Kit in Jupyter notebooks.
 """
 
 # Cell 1: Setup
-from project_kit import ConfigArgs, ConfigHandler, Printer
+from project_kit.config_handler import ConfigArgs, ConfigHandler
+from project_kit.printer import Printer
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -467,7 +468,7 @@ services:
 ```python
 # app.py
 from flask import Flask, request, jsonify
-from project_kit import ConfigHandler, ConfigArgs
+from project_kit.config_handler import ConfigHandler, ConfigArgs
 import threading
 import queue
 
@@ -520,7 +521,7 @@ if __name__ == '__main__':
 # tests/test_data_pipeline.py
 import unittest
 from unittest.mock import Mock, patch
-from project_kit import ConfigArgs
+from project_kit.config_handler import ConfigArgs
 from jobs.data_pipeline import run, extract_data, transform_data
 
 class TestDataPipeline(unittest.TestCase):
@@ -574,7 +575,7 @@ class TestDataPipeline(unittest.TestCase):
 import tempfile
 import os
 from pathlib import Path
-from project_kit import ConfigArgs, ConfigHandler
+from project_kit.config_handler import ConfigArgs, ConfigHandler
 
 class TestIntegration(unittest.TestCase):
 
