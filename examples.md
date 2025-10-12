@@ -2,7 +2,7 @@
 
 License: CC-BY-4.0
 
-Comprehensive examples demonstrating Project Kit usage patterns and best practices.
+Comprehensive examples demonstrating Cocina usage patterns and best practices.
 
 ## Quick Examples
 
@@ -54,7 +54,7 @@ database:
 
 ```python
 # Usage
-from project_kit.config_handler import ConfigHandler
+from cocina.config_handler import ConfigHandler
 
 ch = ConfigHandler(env="prod")
 print(ch.database.host)  # "prod-db.company.com"
@@ -300,12 +300,12 @@ save_model:
 """
 Data Analysis Notebook
 
-Example of using Project Kit in Jupyter notebooks.
+Example of using Cocina in Jupyter notebooks.
 """
 
 # Cell 1: Setup
-from project_kit.config_handler import ConfigArgs, ConfigHandler
-from project_kit.printer import Printer
+from cocina.config_handler import ConfigArgs, ConfigHandler
+from cocina.printer import Printer
 import pandas as pd
 import matplotlib.pyplot as plt
 
@@ -399,22 +399,22 @@ jobs:
       - name: Validate configuration
         run: |
           export ENVIRONMENT=prod
-          pixi run pkit job etl_pipeline --dry_run
+          pixi run cocina job etl_pipeline --dry_run
 
       - name: Run ETL pipeline
         run: |
           export ENVIRONMENT=prod
-          pixi run pkit job extract transform load validate
+          pixi run cocina job extract transform load validate
 
       - name: Run data quality checks
         run: |
           export ENVIRONMENT=prod
-          pixi run pkit job data_quality_check
+          pixi run cocina job data_quality_check
 
       - name: Notify on failure
         if: failure()
         run: |
-          pixi run pkit job send_alert --env prod
+          pixi run cocina job send_alert --env prod
 ```
 
 ### Docker Integration
@@ -436,7 +436,7 @@ ENV PATH="/root/.pixi/bin:$PATH"
 RUN pixi install
 
 # Default command
-CMD ["pixi", "run", "pkit", "job", "default_pipeline"]
+CMD ["pixi", "run", "cocina", "job", "default_pipeline"]
 ```
 
 ```yaml
@@ -451,7 +451,7 @@ services:
     volumes:
       - ./data:/app/data
       - ./logs:/app/logs
-    command: pixi run pkit job daily_pipeline
+    command: pixi run cocina job daily_pipeline
 
   model-training:
     build: .
@@ -460,7 +460,7 @@ services:
     volumes:
       - ./data:/app/data
       - ./models:/app/models
-    command: pixi run pkit job ml.train_model
+    command: pixi run cocina job ml.train_model
 ```
 
 ### Flask Web Application Integration
@@ -468,7 +468,7 @@ services:
 ```python
 # app.py
 from flask import Flask, request, jsonify
-from project_kit.config_handler import ConfigHandler, ConfigArgs
+from cocina.config_handler import ConfigHandler, ConfigArgs
 import threading
 import queue
 
@@ -521,7 +521,7 @@ if __name__ == '__main__':
 # tests/test_data_pipeline.py
 import unittest
 from unittest.mock import Mock, patch
-from project_kit.config_handler import ConfigArgs
+from cocina.config_handler import ConfigArgs
 from jobs.data_pipeline import run, extract_data, transform_data
 
 class TestDataPipeline(unittest.TestCase):
@@ -575,7 +575,7 @@ class TestDataPipeline(unittest.TestCase):
 import tempfile
 import os
 from pathlib import Path
-from project_kit.config_handler import ConfigArgs, ConfigHandler
+from cocina.config_handler import ConfigArgs, ConfigHandler
 
 class TestIntegration(unittest.TestCase):
 
@@ -701,4 +701,4 @@ def run(config_args, printer=None):
     return result
 ```
 
-This completes the comprehensive documentation for Project Kit!
+This completes the comprehensive documentation for Cocina!

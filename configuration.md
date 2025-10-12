@@ -2,16 +2,16 @@
 
 License: CC-BY-4.0
 
-Project Kit provides a sophisticated configuration system that separates constants, environment-specific settings, and job-specific parameters into a clear, maintainable hierarchy.
+Cocina provides a sophisticated configuration system that separates constants, environment-specific settings, and job-specific parameters into a clear, maintainable hierarchy.
 
 ## Configuration Hierarchy
 
-### 1. Project Configuration (.pkit)
+### 1. Project Configuration (.cocina)
 
-The `.pkit` file **must** be in your project root and defines:
+The `.cocina` file **must** be in your project root and defines:
 
 ```yaml
-# .pkit
+# .cocina
 log_dir: "logs"                    # Optional: directory for log files
 constants_package_name: "mypackage" # Optional: package containing constants.py
 config_dir: "config"               # Directory containing configuration files
@@ -163,7 +163,7 @@ cleanup:
 ### Basic Usage
 
 ```python
-from project_kit import ConfigHandler
+from cocina import ConfigHandler
 
 # Initialize with automatic environment detection
 ch = ConfigHandler()
@@ -219,7 +219,7 @@ print(ch.get("timeout", 30))  # Default: 30 (if not in config)
 ### Basic Usage
 
 ```python
-from project_kit import ConfigArgs
+from cocina import ConfigArgs
 
 # Load job configuration
 ca = ConfigArgs("data_pipeline")
@@ -427,7 +427,7 @@ except AttributeError as e:
 export ENVIRONMENT=prod
 
 # Or use CLI flag
-pixi run pkit job my_job --env prod
+pixi run cocina job my_job --env prod
 ```
 
 ### 3. Configuration Validation
@@ -473,9 +473,9 @@ database:
 
 ### Common Issues
 
-1. **Configuration not found**: Check `.pkit` file exists in project root
+1. **Configuration not found**: Check `.cocina` file exists in project root
 2. **Environment not loading**: Verify environment file exists and `ENVIRONMENT` variable is set
-3. **Constants not accessible**: Ensure constants package is specified in `.pkit` or initialization
+3. **Constants not accessible**: Ensure constants package is specified in `.cocina` or initialization
 4. **Job config not parsing**: Check YAML syntax and argument structure
 
 ### Debug Configuration

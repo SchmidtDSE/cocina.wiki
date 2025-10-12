@@ -2,7 +2,7 @@
 
 License: CC-BY-4.0
 
-Project Kit's job system provides a standardized way to create, configure, and execute Python scripts with sophisticated configuration management and professional output.
+Cocina's job system provides a standardized way to create, configure, and execute Python scripts with sophisticated configuration management and professional output.
 
 ## Job Structure
 
@@ -25,7 +25,7 @@ Processes data from source to destination with configurable parameters.
 License: CC-BY-4.0
 """
 
-from project_kit.config_handler import ConfigHandler
+from cocina.config_handler import ConfigHandler
 
 def extract_data(source_table, limit=None, where_clause=None):
     """Extract data from source table."""
@@ -151,36 +151,36 @@ config/args/
 
 ```bash
 # Run single job
-pixi run pkit job data_processing
+pixi run cocina job data_processing
 
 # Run with specific environment
-pixi run pkit job data_processing --env prod
+pixi run cocina job data_processing --env prod
 
 # Run multiple jobs in sequence
-pixi run pkit job extract transform load
+pixi run cocina job extract transform load
 
 # Run grouped jobs
-pixi run pkit job etl.extract etl.transform etl.load
+pixi run cocina job etl.extract etl.transform etl.load
 
 # Dry run (validate without executing)
-pixi run pkit job data_processing --dry_run
+pixi run cocina job data_processing --dry_run
 
 # Verbose output
-pixi run pkit job data_processing --verbose
+pixi run cocina job data_processing --verbose
 ```
 
 ### Programmatic Execution
 
 ```python
-from project_kit.config_handler import ConfigArgs
-from project_kit.cli import run_job
+from cocina.config_handler import ConfigArgs
+from cocina.cli import run_job
 
 # Load configuration and run job
 config_args = ConfigArgs("data_processing")
 result = run_job("jobs.data_processing", config_args)
 
 # Run with custom printer
-from project_kit.printer import Printer
+from cocina.printer import Printer
 printer = Printer(header="DataPipeline")
 result = run_job("jobs.data_processing", config_args, printer)
 ```
@@ -274,7 +274,7 @@ def run(config_args, printer=None):
 ### Job with Timing and Profiling
 
 ```python
-from project_kit.utils import Timer
+from cocina.utils import Timer
 import functools
 
 def timed_step(step_name):
@@ -495,12 +495,12 @@ if __name__ == "__main__":
     main()
 ```
 
-**After (Project Kit job):**
+**After (Cocina job):**
 
 ```python
 # jobs/data_processor.py
 def run(config_args, printer=None):
-    """Converted script using Project Kit configuration."""
+    """Converted script using Cocina configuration."""
     if printer:
         printer.start("Processing data")
 
@@ -586,7 +586,7 @@ import logging
 logging.basicConfig(level=logging.DEBUG)
 
 # Test job configuration
-from project_kit.config_handler import ConfigArgs
+from cocina.config_handler import ConfigArgs
 ca = ConfigArgs("my_job")
 print("Job configuration loaded:")
 for attr in dir(ca):

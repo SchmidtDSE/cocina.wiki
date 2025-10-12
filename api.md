@@ -2,7 +2,7 @@
 
 License: CC-BY-4.0
 
-Complete reference for all Project Kit classes and functions.
+Complete reference for all Cocina classes and functions.
 
 ## Core Classes
 
@@ -11,7 +11,7 @@ Complete reference for all Project Kit classes and functions.
 Unified configuration management using YAML files, constants, and environment variables.
 
 ```python
-from project_kit.config_handler import ConfigHandler
+from cocina.config_handler import ConfigHandler
 ```
 
 #### Constructor
@@ -145,7 +145,7 @@ all_values = list(ch.values())
 Job-specific configuration loading with structured argument access.
 
 ```python
-from project_kit.config_handler import ConfigArgs
+from cocina.config_handler import ConfigArgs
 ```
 
 #### Constructor
@@ -198,7 +198,7 @@ result = my_function(*ca.method_name.args, **ca.method_name.kwargs)
 Professional output and logging with timestamps, headers, and optional file output.
 
 ```python
-from project_kit.printer import Printer
+from cocina.printer import Printer
 ```
 
 #### Constructor
@@ -302,7 +302,7 @@ printer.set_header("New Process")
 Simple timing functionality with lap support and multiple output formats.
 
 ```python
-from project_kit.utils import Timer
+from cocina.utils import Timer
 ```
 
 #### Constructor
@@ -398,7 +398,7 @@ print(timer.delta())    # "0:02:05.500000" (duration string)
 #### Complete Timer Example
 
 ```python
-from project_kit.utils import Timer
+from cocina.utils import Timer
 
 timer = Timer()
 
@@ -453,11 +453,11 @@ Search for a file in parent directories.
 
 **Usage:**
 ```python
-from project_kit.utils import dir_search
+from cocina.utils import dir_search
 
-pkit_dir = dir_search(".", ".pkit")
-if pkit_dir:
-    print(f"Project root: {pkit_dir}")
+cocina_dir = dir_search(".", ".cocina")
+if cocina_dir:
+    print(f"Project root: {cocina_dir}")
 ```
 
 #### `safe_join(*args)`
@@ -471,7 +471,7 @@ Safely join path components.
 
 **Usage:**
 ```python
-from project_kit.utils import safe_join
+from cocina.utils import safe_join
 
 path = safe_join("config", "args", "my_job.yaml")
 ```
@@ -491,7 +491,7 @@ Read and optionally extract from YAML file.
 
 **Usage:**
 ```python
-from project_kit.utils import read_yaml
+from cocina.utils import read_yaml
 
 # Load entire file
 config = read_yaml("config/config.yaml")
@@ -515,7 +515,7 @@ Dynamically import a module from dot-notation path.
 
 **Usage:**
 ```python
-from project_kit.utils import import_module_from_path
+from cocina.utils import import_module_from_path
 
 job_module = import_module_from_path("jobs.data_pipeline")
 job_module.run(config_args, printer)
@@ -536,7 +536,7 @@ Recursively replace string values in dictionary using lookup.
 
 **Usage:**
 ```python
-from project_kit.utils import replace_dictionary_values
+from cocina.utils import replace_dictionary_values
 
 config = {"host": "DATABASE_HOST", "port": 5432}
 constants = {"DATABASE_HOST": "prod-db.example.com"}
@@ -551,7 +551,7 @@ resolved = replace_dictionary_values(config, constants)
 Raised when configuration loading or parsing fails.
 
 ```python
-from project_kit.exceptions import ConfigurationError
+from cocina.exceptions import ConfigurationError
 
 try:
     ch = ConfigHandler(env="nonexistent")
@@ -564,7 +564,7 @@ except ConfigurationError as e:
 Raised when job execution fails.
 
 ```python
-from project_kit.exceptions import JobExecutionError
+from cocina.exceptions import JobExecutionError
 
 try:
     result = run_job("failing_job", config_args)
@@ -574,13 +574,13 @@ except JobExecutionError as e:
 
 ## Type Hints
 
-Project Kit provides comprehensive type hints for better IDE support:
+Cocina provides comprehensive type hints for better IDE support:
 
 ```python
 from typing import Dict, List, Any, Optional, Union
-from project_kit.config_handler import ConfigHandler, ConfigArgs
-from project_kit.printer import Printer
-from project_kit.utils import Timer
+from cocina.config_handler import ConfigHandler, ConfigArgs
+from cocina.printer import Printer
+from cocina.utils import Timer
 
 def my_function(
     config_handler: ConfigHandler,
@@ -596,20 +596,20 @@ def my_function(
 ### Default Values
 
 ```python
-from project_kit.constants import (
+from cocina.constants import (
     DEFAULT_CONFIG_DIR,      # "config"
     DEFAULT_CONFIG_FILE,     # "config.yaml"
     DEFAULT_ARGS_DIR,        # "args"
     DEFAULT_ENV_VAR,         # "ENVIRONMENT"
     LOG_FILE_EXT,           # ".log"
-    PKIT_FILE               # ".pkit"
+    cocina_FILE               # ".cocina"
 )
 ```
 
 ### Configuration Keys
 
 ```python
-from project_kit.constants import (
+from cocina.constants import (
     CONFIG_DIR_KEY,         # "config_dir"
     CONFIG_FILE_KEY,        # "config_filename"
     ARGS_DIR_KEY,          # "args_dir"

@@ -1,8 +1,8 @@
-# Project Kit Documentation
+# Cocina Documentation
 
 License: CC-BY-4.0
 
-This directory contains comprehensive documentation for Project Kit (PKIT).
+This directory contains comprehensive documentation for Cocina (cocina).
 
 ## Documentation Structure
 
@@ -25,7 +25,7 @@ This directory contains comprehensive documentation for Project Kit (PKIT).
 
 ### Key Files
 
-- `.pkit` - Project configuration file (required at project root)
+- `.cocina` - Project configuration file (required at project root)
 - `config/config.yaml` - Main configuration
 - `config/{env}.yaml` - Environment-specific overrides
 - `config/args/{job}.yaml` - Job-specific configurations
@@ -35,16 +35,16 @@ This directory contains comprehensive documentation for Project Kit (PKIT).
 
 ```bash
 # Initialize project
-pixi run pkit init --log_dir logs --package your_package
+pixi run cocina init --log_dir logs --package your_package
 
 # Run jobs
-pixi run pkit job job_name
-pixi run pkit job job_name --env prod
-pixi run pkit job job1 job2 job3
+pixi run cocina job job_name
+pixi run cocina job job_name --env prod
+pixi run cocina job job1 job2 job3
 ```
 
 ## Support
 
-- See [pkit_example/](../pkit_example/) for working examples
+- See [cocina_example/](../cocina_example/) for working examples
 - Check [CLAUDE.md](../claude/CLAUDE.md) for development guidelines
 - Review session logs in [claude/session_logs/](../claude/session_logs/) for implementation history

@@ -2,32 +2,32 @@
 
 License: CC-BY-4.0
 
-Project Kit provides a comprehensive command-line interface for project initialization and job execution. The CLI is designed to be intuitive while providing powerful features for configuration management and job orchestration.
+Cocina provides a comprehensive command-line interface for project initialization and job execution. The CLI is designed to be intuitive while providing powerful features for configuration management and job orchestration.
 
 ## Installation and Setup
 
-The CLI is available through Pixi after installing Project Kit:
+The CLI is available through Pixi after installing Cocina:
 
 ```bash
-# Install project kit and initialize
-pixi run pkit --help
+# Install Cocina and initialize
+pixi run cocina --help
 ```
 
 ## Command Overview
 
-Project Kit CLI has two main commands:
+Cocina CLI has two main commands:
 
-- `pkit init` - Initialize a new project with Project Kit
-- `pkit job` - Execute jobs with configuration management
+- `cocina init` - Initialize a new project with Cocina
+- `cocina job` - Execute jobs with configuration management
 
-## pkit init
+## cocina init
 
-Initialize a new project with Project Kit configuration.
+Initialize a new project with Cocina configuration.
 
 ### Usage
 
 ```bash
-pixi run pkit init [OPTIONS]
+pixi run cocina init [OPTIONS]
 ```
 
 ### Options
@@ -36,34 +36,34 @@ pixi run pkit init [OPTIONS]
 |--------|-------|------|-------------|---------|
 | `--log_dir` | `-l` | TEXT | Directory for log files (relative to project root) | `null` |
 | `--package` | `-p` | TEXT | Main package name containing constants.py | `null` |
-| `--force` | `-f` | FLAG | Overwrite existing .pkit file | `false` |
+| `--force` | `-f` | FLAG | Overwrite existing .cocina file | `false` |
 | `--help` | | FLAG | Show help message and exit | |
 
 ### Examples
 
 ```bash
 # Basic initialization
-pixi run pkit init
+pixi run cocina init
 
 # Initialize with logging directory
-pixi run pkit init --log_dir logs
+pixi run cocina init --log_dir logs
 
 # Initialize with package name
-pixi run pkit init --package myproject
+pixi run cocina init --package myproject
 
 # Full initialization
-pixi run pkit init --log_dir logs --package myproject
+pixi run cocina init --log_dir logs --package myproject
 
 # Force overwrite existing configuration
-pixi run pkit init --log_dir logs --package myproject --force
+pixi run cocina init --log_dir logs --package myproject --force
 ```
 
-### Generated .pkit File
+### Generated .cocina File
 
-The `init` command creates a `.pkit` file in your project root:
+The `init` command creates a `.cocina` file in your project root:
 
 ```yaml
-# .pkit
+# .cocina
 log_dir: "logs"                    # If --log_dir specified
 constants_package_name: "myproject" # If --package specified
 config_dir: "config"
@@ -74,7 +74,7 @@ env_var: "ENVIRONMENT"
 
 ### Post-Initialization Setup
 
-After running `pkit init`, you should create the basic directory structure:
+After running `cocina init`, you should create the basic directory structure:
 
 ```bash
 mkdir -p config/args
@@ -87,14 +87,14 @@ touch config/dev.yaml
 touch config/prod.yaml
 ```
 
-## pkit job
+## cocina job
 
 Execute jobs with sophisticated configuration management.
 
 ### Usage
 
 ```bash
-pixi run pkit job [OPTIONS] [JOBS]...
+pixi run cocina job [OPTIONS] [JOBS]...
 ```
 
 ### Arguments
@@ -118,53 +118,53 @@ pixi run pkit job [OPTIONS] [JOBS]...
 
 ```bash
 # Run a single job
-pixi run pkit job data_import
+pixi run cocina job data_import
 
 # Run multiple jobs in sequence
-pixi run pkit job extract transform load
+pixi run cocina job extract transform load
 
 # Run grouped jobs
-pixi run pkit job etl.extract etl.transform etl.load
+pixi run cocina job etl.extract etl.transform etl.load
 ```
 
 #### Environment Management
 
 ```bash
 # Run with development environment
-pixi run pkit job data_import --env dev
+pixi run cocina job data_import --env dev
 
 # Run with production environment
-pixi run pkit job data_import --env prod
+pixi run cocina job data_import --env prod
 
 # Set environment variable (alternative method)
 export ENVIRONMENT=prod
-pixi run pkit job data_import
+pixi run cocina job data_import
 ```
 
 #### Validation and Debugging
 
 ```bash
 # Dry run - validate without executing
-pixi run pkit job data_import --dry_run
+pixi run cocina job data_import --dry_run
 
 # Verbose output for debugging
-pixi run pkit job data_import --verbose
+pixi run cocina job data_import --verbose
 
 # Combine options
-pixi run pkit job data_import --env dev --verbose --dry_run
+pixi run cocina job data_import --env dev --verbose --dry_run
 ```
 
 #### Complex Workflows
 
 ```bash
 # Data pipeline with error handling
-pixi run pkit job validate_input extract transform validate_output load
+pixi run cocina job validate_input extract transform validate_output load
 
 # Machine learning workflow
-pixi run pkit job ml.prepare_data ml.train_model ml.evaluate ml.deploy
+pixi run cocina job ml.prepare_data ml.train_model ml.evaluate ml.deploy
 
 # Maintenance tasks
-pixi run pkit job maintenance.backup maintenance.cleanup maintenance.optimize
+pixi run cocina job maintenance.backup maintenance.cleanup maintenance.optimize
 ```
 
 ## Environment Variable Configuration
@@ -178,33 +178,33 @@ Controls which environment configuration to load:
 ```bash
 # Set environment for session
 export ENVIRONMENT=prod
-pixi run pkit job my_job
+pixi run cocina job my_job
 
 # One-time environment setting
-ENVIRONMENT=dev pixi run pkit job my_job
+ENVIRONMENT=dev pixi run cocina job my_job
 ```
 
-### PROJECT_KIT_LOG_LEVEL
+### cocina_LOG_LEVEL
 
 Controls CLI logging verbosity:
 
 ```bash
-export PROJECT_KIT_LOG_LEVEL=DEBUG
-pixi run pkit job my_job --verbose
+export cocina_LOG_LEVEL=DEBUG
+pixi run cocina job my_job --verbose
 ```
 
 ### Custom Environment Variables
 
-You can define custom environment variables in your `.pkit` file:
+You can define custom environment variables in your `.cocina` file:
 
 ```yaml
-# .pkit
+# .cocina
 env_var: "MYAPP_ENV"  # Use MYAPP_ENV instead of ENVIRONMENT
 ```
 
 ```bash
 export MYAPP_ENV=staging
-pixi run pkit job my_job
+pixi run cocina job my_job
 ```
 
 ## Job Resolution
@@ -214,7 +214,7 @@ The CLI resolves job names to Python modules using these rules:
 ### Simple Jobs
 
 ```bash
-pixi run pkit job data_import
+pixi run cocina job data_import
 # Resolves to: jobs.data_import
 # Looks for: jobs/data_import.py
 ```
@@ -222,7 +222,7 @@ pixi run pkit job data_import
 ### Grouped Jobs
 
 ```bash
-pixi run pkit job etl.extract
+pixi run cocina job etl.extract
 # Resolves to: jobs.etl.extract
 # Looks for: jobs/etl/extract.py
 ```
@@ -230,7 +230,7 @@ pixi run pkit job etl.extract
 ### Nested Groups
 
 ```bash
-pixi run pkit job data.etl.extract
+pixi run cocina job data.etl.extract
 # Resolves to: jobs.data.etl.extract
 # Looks for: jobs/data/etl/extract.py
 ```
@@ -239,7 +239,7 @@ pixi run pkit job data.etl.extract
 
 The CLI loads configuration in this order:
 
-1. **Project configuration** (`.pkit` file)
+1. **Project configuration** (`.cocina` file)
 2. **Main configuration** (`config/config.yaml`)
 3. **Environment configuration** (`config/{env}.yaml`)
 4. **Job configuration** (`config/args/{job}.yaml`)
@@ -248,10 +248,10 @@ The CLI loads configuration in this order:
 
 ```bash
 # Use specific environment
-pixi run pkit job my_job --env production
+pixi run cocina job my_job --env production
 
 # Environment variable override
-ENVIRONMENT=staging pixi run pkit job my_job
+ENVIRONMENT=staging pixi run cocina job my_job
 
 # Job-specific environment configuration
 # config/args/my_job.yaml can override global settings
@@ -263,13 +263,13 @@ ENVIRONMENT=staging pixi run pkit job my_job
 
 ```bash
 # Normal output
-$ pixi run pkit job hello_world
+$ pixi run cocina job hello_world
 [2024-10-03 10:37:15] Starting job: hello_world
 [2024-10-03 10:37:15] Hello, World!
 [2024-10-03 10:37:15] Job completed: hello_world
 
 # Verbose output
-$ pixi run pkit job hello_world --verbose
+$ pixi run cocina job hello_world --verbose
 [2024-10-03 10:37:15] Loading configuration for job: hello_world
 [2024-10-03 10:37:15] Environment: default
 [2024-10-03 10:37:15] Configuration loaded from: config/args/hello_world.yaml
@@ -284,15 +284,15 @@ $ pixi run pkit job hello_world --verbose
 When `log_dir` is configured, logs are automatically written to files:
 
 ```bash
-# With log_dir: "logs" in .pkit
-$ pixi run pkit job data_import
+# With log_dir: "logs" in .cocina
+$ pixi run cocina job data_import
 # Creates: logs/20241003_103715_data_import.log
 ```
 
 ### Dry Run Output
 
 ```bash
-$ pixi run pkit job data_import --dry_run
+$ pixi run cocina job data_import --dry_run
 [DRY RUN] Would execute job: data_import
 [DRY RUN] Configuration loaded from: config/args/data_import.yaml
 [DRY RUN] Environment: default
@@ -306,17 +306,17 @@ $ pixi run pkit job data_import --dry_run
 ### Configuration Errors
 
 ```bash
-$ pixi run pkit job nonexistent_job
+$ pixi run cocina job nonexistent_job
 Error: Job configuration not found: config/args/nonexistent_job.yaml
 
-$ pixi run pkit job my_job --env nonexistent
+$ pixi run cocina job my_job --env nonexistent
 Error: Environment configuration not found: config/nonexistent.yaml
 ```
 
 ### Job Execution Errors
 
 ```bash
-$ pixi run pkit job failing_job
+$ pixi run cocina job failing_job
 [2024-10-03 10:37:15] Starting job: failing_job
 [2024-10-03 10:37:16] ERROR: Job failed with exception: ValueError("Invalid input")
 [2024-10-03 10:37:16] Job failed: failing_job
@@ -326,7 +326,7 @@ Exit code: 1
 ### Validation Errors
 
 ```bash
-$ pixi run pkit job invalid_config --dry_run
+$ pixi run cocina job invalid_config --dry_run
 [DRY RUN] Configuration validation: FAILED
 Error: Required configuration key missing: database.host
 ```
@@ -338,8 +338,8 @@ Error: Required configuration key missing: database.host
 Override default configuration paths using environment variables:
 
 ```bash
-export PKIT_CONFIG_DIR=/custom/config
-pixi run pkit job my_job
+export cocina_CONFIG_DIR=/custom/config
+pixi run cocina job my_job
 ```
 
 ### Programmatic Usage
@@ -347,11 +347,11 @@ pixi run pkit job my_job
 Use the CLI programmatically in Python:
 
 ```python
-from project_kit.cli import main
+from cocina.cli import main
 import sys
 
 # Simulate CLI call
-sys.argv = ["pkit", "job", "my_job", "--env", "prod"]
+sys.argv = ["cocina", "job", "my_job", "--env", "prod"]
 main()
 ```
 
@@ -374,7 +374,7 @@ jobs:
       - name: Run data pipeline
         run: |
           export ENVIRONMENT=prod
-          pixi run pkit job etl.extract etl.transform etl.load
+          pixi run cocina job etl.extract etl.transform etl.load
 ```
 
 ### Parallel Job Execution
@@ -383,10 +383,10 @@ While the CLI executes jobs sequentially, you can run multiple CLI instances for
 
 ```bash
 # Terminal 1
-pixi run pkit job process_dataset_a --env prod &
+pixi run cocina job process_dataset_a --env prod &
 
 # Terminal 2
-pixi run pkit job process_dataset_b --env prod &
+pixi run cocina job process_dataset_b --env prod &
 
 # Wait for both to complete
 wait
@@ -405,7 +405,7 @@ database:
   name: "myapp_dev"
 
 # Run development job
-pixi run pkit job data_sync --env dev --verbose
+pixi run cocina job data_sync --env dev --verbose
 ```
 
 ### Production Deployment
@@ -421,7 +421,7 @@ ssl_verify: true
 
 # Run production job
 export ENVIRONMENT=prod
-pixi run pkit job data_sync
+pixi run cocina job data_sync
 ```
 
 ### Staging Environment
@@ -435,16 +435,16 @@ database:
   name: "myapp_staging"
 
 # Run staging job
-pixi run pkit job data_sync --env staging --dry_run  # Validate first
-pixi run pkit job data_sync --env staging            # Execute
+pixi run cocina job data_sync --env staging --dry_run  # Validate first
+pixi run cocina job data_sync --env staging            # Execute
 ```
 
 ## Troubleshooting
 
 ### Common CLI Issues
 
-1. **Command not found**: Ensure Project Kit is installed and you're using `pixi run`
-2. **Configuration not loading**: Check `.pkit` file exists in project root
+1. **Command not found**: Ensure Cocina is installed and you're using `pixi run`
+2. **Configuration not loading**: Check `.cocina` file exists in project root
 3. **Job not found**: Verify job file exists in `jobs/` directory
 4. **Environment not found**: Check environment YAML file exists in `config/`
 
@@ -452,11 +452,11 @@ pixi run pkit job data_sync --env staging            # Execute
 
 ```bash
 # Enable debug logging
-export PROJECT_KIT_LOG_LEVEL=DEBUG
-pixi run pkit job my_job --verbose
+export cocina_LOG_LEVEL=DEBUG
+pixi run cocina job my_job --verbose
 
 # Check configuration loading
-pixi run pkit job my_job --dry_run --verbose
+pixi run cocina job my_job --dry_run --verbose
 
 # Verify job resolution
 python -c "
@@ -474,13 +474,13 @@ except ImportError as e:
 
 ```bash
 # Time job execution
-time pixi run pkit job long_running_job
+time pixi run cocina job long_running_job
 
 # Monitor with verbose output
-pixi run pkit job data_pipeline --verbose 2>&1 | tee pipeline.log
+pixi run cocina job data_pipeline --verbose 2>&1 | tee pipeline.log
 
 # Profile memory usage
-/usr/bin/time -v pixi run pkit job memory_intensive_job
+/usr/bin/time -v pixi run cocina job memory_intensive_job
 ```
 
 ## Best Practices

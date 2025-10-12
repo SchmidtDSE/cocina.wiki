@@ -2,7 +2,7 @@
 
 License: CC-BY-4.0
 
-Advanced configuration patterns, custom implementations, and extended functionality for Project Kit.
+Advanced configuration patterns, custom implementations, and extended functionality for Cocina.
 
 ## Advanced Configuration Patterns
 
@@ -30,7 +30,7 @@ database:
 ### Dynamic Configuration Resolution
 
 ```python
-from project_kit import ConfigHandler
+from cocina import ConfigHandler
 
 class DynamicConfigHandler(ConfigHandler):
     """Configuration handler with dynamic value resolution."""
@@ -252,7 +252,7 @@ class ExtensibleJob:
 
 ```python
 import click
-from project_kit.cli import cli
+from cocina.cli import cli
 
 @cli.command()
 @click.argument('job_name')
@@ -264,7 +264,7 @@ def schedule(job_name: str, schedule: str, env: str):
 
     cron = CronTab(user=True)
     job = cron.new(
-        command=f'cd {os.getcwd()} && pixi run pkit job {job_name} --env {env}'
+        command=f'cd {os.getcwd()} && pixi run cocina job {job_name} --env {env}'
     )
     job.setall(schedule)
     cron.write()
@@ -342,7 +342,7 @@ class ParallelJobExecutor:
 
     def _execute_single_job(self, job_config: Dict[str, Any]) -> Any:
         """Execute a single job."""
-        from project_kit.cli import run_job
+        from cocina.cli import run_job
 
         job_name = job_config['name']
         config_args = ConfigArgs(job_name, env=job_config.get('env'))
@@ -431,7 +431,7 @@ class DistributedJobQueue:
 
     def __init__(self, redis_url: str = "redis://localhost:6379"):
         self.redis_client = redis.from_url(redis_url)
-        self.queue_name = "pkit_jobs"
+        self.queue_name = "cocina_jobs"
 
     def enqueue_job(self, job_name: str, config: Dict[str, Any], env: str = "default"):
         """Add job to queue."""
@@ -467,7 +467,7 @@ class DistributedJobQueue:
 
     def _execute_job(self, job_data: Dict[str, Any]):
         """Execute a job from queue."""
-        from project_kit.cli import run_job
+        from cocina.cli import run_job
 
         job_name = job_data['job_name']
         env = job_data['env']
@@ -489,7 +489,7 @@ class SecureConfigHandler(ConfigHandler):
 
     def __init__(self, *args, **kwargs):
         super().__init__(*args, **kwargs)
-        self.encryption_key = os.getenv('PKIT_ENCRYPTION_KEY')
+        self.encryption_key = os.getenv('cocina_ENCRYPTION_KEY')
         if self.encryption_key:
             self.cipher = Fernet(self.encryption_key.encode())
 
@@ -552,4 +552,4 @@ def run(config_args, printer=None):
     pass
 ```
 
-This completes the comprehensive advanced topics documentation for Project Kit.
+This completes the comprehensive advanced topics documentation for Cocina.
